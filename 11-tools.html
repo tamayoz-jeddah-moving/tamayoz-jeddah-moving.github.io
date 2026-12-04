@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدوات شركة نقل عفش بجدة التميز</title>
+<style>
+:root{--g:#0f6b4f;--g2:#e7f3ee;--bd:#d9dfdc;--t:#1b2420;--m:#5d6a64;--w:#b45309;--bg:#f6f8f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--t);font-size:16px;line-height:1.6}
+header{background:var(--g);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:13px;opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--bd);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;color:var(--t)}
+nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+main{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 10px}
+label{display:block;font-size:14px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--t)}
+textarea{min-height:120px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none}
+.btn.alt{background:var(--g2);color:var(--g)}
+.btn.sm{display:inline-block;width:auto;margin:0;padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.red{background:#fdecec;color:#b42318}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:10px;padding:10px;font-size:14px;margin-bottom:12px}
+.res{background:var(--g2);border-radius:12px;padding:14px;text-align:center;margin-top:12px}
+.res b{font-size:26px;color:var(--g);display:block}
+.small{font-size:13px;color:var(--m)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px}.chk input{width:auto}
+.list{display:grid;gap:10px}
+.cust{border:1px solid var(--bd);border-radius:12px;padding:10px;background:#fff}
+.cust h3{margin:0 0 4px;font-size:16px}
+.cust .meta{font-size:13px;color:var(--m)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;background:var(--g2);color:var(--g);font-size:12px}
+body.cust-mode nav,body.cust-mode .adminonly{display:none}
+</style>
+</head>
+<body>
+<header><h1 id="bn"></h1><p>أدوات العمل: طلب عرض سعر، حاسبة، رسائل متابعة، سجل العملاء</p></header>
+<nav id="nav">
+<button data-t="quote" class="on">طلب عرض سعر</button>
+<button data-t="calc">حاسبة السعر</button>
+<button data-t="msg">رسائل المتابعة</button>
+<button data-t="sheet">العملاء والطلبات</button>
+<button data-t="prices">الأسعار والإعدادات</button>
+</nav>
+<main>
+
+<section id="quote" class="on">
+<div class="card"><h2>اطلب عرض سعر لنقل العفش</h2>
+<p class="small">املأ البيانات وسيصل طلبك إلى واتساب الشركة جاهزاً للإرسال.</p>
+<label>الاسم</label><input id="q_name" autocomplete="name">
+<label>رقم الجوال</label><input id="q_phone" type="tel" inputmode="tel" autocomplete="tel">
+<div class="row"><div><label>النقل من (الحي)</label><input id="q_from"></div><div><label>النقل إلى (الحي)</label><input id="q_to"></div></div>
+<div class="row"><div><label>عدد الغرف</label><input id="q_rooms" type="number" min="1" value="3"></div><div><label>الموعد المطلوب</label><input id="q_date" type="date"></div></div>
+<div class="row"><div><label>الدور في السكن الحالي</label><input id="q_f1" type="number" min="0" value="0"></div><div><label>الدور في السكن الجديد</label><input id="q_f2" type="number" min="0" value="0"></div></div>
+<div class="chk"><input id="q_lift" type="checkbox"><label style="margin:0">يوجد مصعد</label></div>
+<div class="chk"><input id="q_pack" type="checkbox"><label style="margin:0">أحتاج فك وتركيب وتغليف</label></div>
+<label>ملاحظات</label><textarea id="q_notes" style="min-height:70px"></textarea>
+<a class="btn" id="q_send" href="#" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+<button class="btn alt adminonly" id="q_save" type="button">حفظ في سجل العملاء</button>
+<p class="small" id="q_hint"></p></div>
+</section>
+
+<section id="calc">
+<div class="note" id="sample_note"></div>
+<div class="card"><h2>حاسبة تكلفة النقل</h2>
+<div class="row"><div><label>عدد الغرف</label><input id="c_rooms" type="number" min="1" value="3"></div><div><label>المسافة (كم)</label><input id="c_km" type="number" min="0" value="10"></div></div>
+<div class="row"><div><label>الدور (القديم)</label><input id="c_f1" type="number" min="0" value="0"></div><div><label>الدور (الجديد)</label><input id="c_f2" type="number" min="0" value="0"></div></div>
+<div class="chk"><input id="c_lift" type="checkbox"><label style="margin:0">يوجد مصعد (يلغي رسوم الأدوار)</label></div>
+<div class="chk"><input id="c_pack" type="checkbox"><label style="margin:0">فك وتركيب وتغليف</label></div>
+<div class="res"><span class="small">التكلفة التقديرية</span><b id="c_out">-</b><span class="small" id="c_det"></span></div>
+<p class="small">هذا تقدير مبدئي فقط وليس عرض سعر نهائي. السعر النهائي يتحدد بعد معاينة العفش والاتفاق مع الشركة.</p>
+<button class="btn alt adminonly" id="c_use" type="button">نسخ التقدير إلى رسالة متابعة</button></div>
+</section>
+
+<section id="msg">
+<div class="card"><h2>صياغة رسالة متابعة</h2>
+<label>نوع الرسالة</label><select id="m_type"></select>
+<div class="row"><div><label>اسم العميل</label><input id="m_name"></div><div><label>رقم جواله</label><input id="m_phone" type="tel" inputmode="tel"></div></div>
+<div class="row"><div><label>الموعد</label><input id="m_date"></div><div><label>السعر</label><input id="m_price"></div></div>
+<label>نص الرسالة (يمكنك تعديله)</label><textarea id="m_text"></textarea>
+<button class="btn alt" id="m_copy" type="button">نسخ النص</button>
+<a class="btn" id="m_wa" href="#" target="_blank" rel="noopener">فتح واتساب للعميل</a>
+<p class="small">قوالب الرسائل تعدّلها من أعلى ملف الأدوات أو من خانة النص مباشرة. لا يُرسل شيء تلقائياً.</p></div>
+</section>
+
+<section id="sheet">
+<div class="card"><h2>العملاء والطلبات</h2>
+<p class="small">تُحفظ البيانات على هذا الجهاز فقط (في المتصفح). صدّر نسخة احتياطية بانتظام.</p>
+<div class="row"><div><label>الاسم</label><input id="s_name"></div><div><label>الجوال</label><input id="s_phone" type="tel" inputmode="tel"></div></div>
+<div class="row"><div><label>من</label><input id="s_from"></div><div><label>إلى</label><input id="s_to"></div></div>
+<div class="row"><div><label>الموعد</label><input id="s_date" type="date"></div><div><label>السعر المتفق عليه</label><input id="s_price" inputmode="decimal"></div></div>
+<label>الحالة</label><select id="s_status"></select>
+<button class="btn" id="s_add" type="button">إضافة / تحديث</button></div>
+<div class="row"><select id="s_filter"></select><input id="s_search" placeholder="بحث بالاسم أو الجوال"></div>
+<p class="small" id="s_count"></p>
+<div class="list" id="s_list"></div>
+<button class="btn alt" id="s_csv" type="button">نسخ الجدول (CSV) للصقه في Excel أو Google Sheets</button>
+<textarea id="s_csvbox" style="display:none;margin-top:10px" readonly></textarea>
+</section>
+
+<section id="prices">
+<div class="card"><h2>الأسعار والإعدادات</h2>
+<p class="small">كل الأسعار هنا تُستخدم في الحاسبة. القيم الحالية أمثلة تجريبية وليست أسعار الشركة. عدّلها ثم اضغط حفظ.</p>
+<label>اسم الشركة</label><input id="p_biz">
+<label>رقم واتساب الشركة (بصيغة دولية بدون + أو 00، مثال 9665XXXXXXXX)</label><input id="p_wa" inputmode="tel">
+<label>العملة</label><input id="p_cur">
+<div class="row"><div><label>سعر الغرفة الواحدة</label><input id="p_room" type="number"></div><div><label>سعر الكيلومتر</label><input id="p_km" type="number"></div></div>
+<div class="row"><div><label>رسوم كل دور (بدون مصعد)</label><input id="p_floor" type="number"></div><div><label>فك وتركيب وتغليف (لكل غرفة)</label><input id="p_pack" type="number"></div></div>
+<div class="row"><div><label>الحد الأدنى للطلب</label><input id="p_min" type="number"></div><div><label>هامش التقدير ±%</label><input id="p_spread" type="number"></div></div>
+<button class="btn" id="p_save" type="button">حفظ</button>
+<button class="btn red" id="p_reset" type="button">استرجاع القيم الافتراضية</button>
+<p class="small" id="p_msg"></p></div>
+</section>
+</main>
+<script>
+/* ====== إعدادات افتراضية: عدّل هنا أو من تبويب الأسعار ====== */
+const DEFAULTS = {
+  business: "شركة نقل عفش بجدة التميز",
+  whatsapp: "201143365403",   // غيّره إلى رقم واتساب الشركة (صيغة دولية)
+  currency: "ريال",
+  perRoom: 300,    // مثال تجريبي
+  perKm: 5,        // مثال تجريبي
+  perFloor: 40,    // مثال تجريبي
+  packPerRoom: 100,// مثال تجريبي
+  minOrder: 400,   // مثال تجريبي
+  spread: 15,
+  isSample: true
+};
+const TEMPLATES = {
+  "شكر بعد استلام الطلب": "السلام عليكم {name}،\nشكراً لتواصلكم مع {biz}. استلمنا طلبكم وسنرد عليكم بالتفاصيل قريباً بإذن الله.",
+  "تذكير بعرض السعر": "السلام عليكم {name}،\nنذكّركم بعرض السعر المرسل لكم ({price}). هل ترغبون بتأكيد الموعد؟ نحن في خدمتكم.\n{biz}",
+  "تأكيد الموعد": "السلام عليكم {name}،\nنؤكد لكم موعد النقل: {date}. سيتواصل معكم الفريق قبل الوصول.\n{biz}",
+  "بعد الخدمة وطلب التقييم": "السلام عليكم {name}،\nنشكركم على ثقتكم بـ {biz}. نتمنى أن الخدمة نالت رضاكم، ويسعدنا تقييمكم وملاحظاتكم."
+};
+const STATUSES = ["طلب جديد","تم إرسال السعر","تم التأكيد","تم التنفيذ","ملغي"];
+/* ============================================================ */
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=Object.assign({},DEFAULTS,store.get("mv_settings",{}));
+const num=v=>parseFloat(v)||0;
+const fmt=n=>Math.round(n).toLocaleString("ar-EG")+" "+S.currency;
+function tab(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+if(location.hash==="#quote"){document.body.classList.add("cust-mode");tab("quote")}
+function applyS(){
+ $("bn").textContent=S.business;document.title=S.business;
+ $("sample_note").textContent=S.isSample?"تنبيه: الأسعار الحالية أمثلة تجريبية وليست أسعار الشركة. عدّلها من تبويب «الأسعار والإعدادات» قبل الاستخدام.":"النتيجة تقدير تقريبي حسب الأسعار المحفوظة.";
+ $("sample_note").style.display=S.isSample?"block":"none";
+ const f={p_biz:"business",p_wa:"whatsapp",p_cur:"currency",p_room:"perRoom",p_km:"perKm",p_floor:"perFloor",p_pack:"packPerRoom",p_min:"minOrder",p_spread:"spread"};
+ for(const k in f)$(k).value=S[f[k]];
+ calc();quoteLink();
+}
+/* quote */
+function quoteText(){
+ const g=id=>$(id).value.trim();
+ return `طلب عرض سعر نقل عفش\nالاسم: ${g("q_name")}\nالجوال: ${g("q_phone")}\nمن: ${g("q_from")}\nإلى: ${g("q_to")}\nعدد الغرف: ${g("q_rooms")}\nالدور الحالي: ${g("q_f1")} | الدور الجديد: ${g("q_f2")}\nمصعد: ${$("q_lift").checked?"نعم":"لا"}\nفك وتركيب وتغليف: ${$("q_pack").checked?"نعم":"لا"}\nالموعد: ${g("q_date")||"غير محدد"}\nملاحظات: ${g("q_notes")||"-"}`;
+}
+function quoteLink(){
+ const ok=$("q_name").value.trim()&&$("q_phone").value.trim();
+ $("q_send").href=ok?`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(quoteText())}`:"#";
+ $("q_send").style.opacity=ok?1:.5;
+ $("q_hint").textContent=ok?"":"اكتب الاسم ورقم الجوال لتفعيل الإرسال.";
+}
+document.querySelectorAll("#quote input,#quote textarea").forEach(e=>e.addEventListener("input",quoteLink));
+$("q_send").addEventListener("click",e=>{if($("q_send").getAttribute("href")==="#")e.preventDefault()});
+$("q_save").onclick=()=>{
+ if(!$("q_name").value.trim())return;
+ addCust({name:$("q_name").value.trim(),phone:$("q_phone").value.trim(),from:$("q_from").value.trim(),to:$("q_to").value.trim(),date:$("q_date").value,price:"",status:STATUSES[0]});
+ $("q_hint").textContent="تم الحفظ في سجل العملاء.";
+};
+/* calc */
+let lastEst="";
+function calc(){
+ const rooms=num($("c_rooms").value),km=num($("c_km").value),f1=num($("c_f1").value),f2=num($("c_f2").value);
+ const lift=$("c_lift").checked,pack=$("c_pack").checked;
+ let base=rooms*S.perRoom, dist=km*S.perKm, fl=lift?0:(f1+f2)*S.perFloor, pk=pack?rooms*S.packPerRoom:0;
+ let total=Math.max(base+dist+fl+pk,S.minOrder);
+ const lo=total*(1-S.spread/100),hi=total*(1+S.spread/100);
+ lastEst=`${fmt(lo)} إلى ${fmt(hi)}`;
+ $("c_out").textContent=lastEst;
+ $("c_det").textContent=`غرف ${fmt(base)} + مسافة ${fmt(dist)} + أدوار ${fmt(fl)} + تغليف ${fmt(pk)}`;
+}
+document.querySelectorAll("#calc input").forEach(e=>e.addEventListener("input",calc));
+$("c_use").onclick=()=>{$("m_price").value="تقدير مبدئي "+lastEst;$("m_price").dispatchEvent(new Event("input"));tab("msg")};
+/* messages */
+const mt=$("m_type");Object.keys(TEMPLATES).forEach(k=>mt.add(new Option(k,k)));
+function fillMsg(){
+ $("m_text").value=TEMPLATES[mt.value].replace(/{name}/g,$("m_name").value||"العميل الكريم").replace(/{biz}/g,S.business).replace(/{date}/g,$("m_date").value||"[الموعد]").replace(/{price}/g,$("m_price").value||"[السعر]");
+ waLink();
+}
+function waLink(){
+ const p=$("m_phone").value.replace(/\D/g,"");
+ $("m_wa").href=p?`https://wa.me/${p}?text=${encodeURIComponent($("m_text").value)}`:"#";
+ $("m_wa").style.opacity=p?1:.5;
+}
+["m_type","m_name","m_date","m_price"].forEach(i=>$(i).addEventListener("input",fillMsg));
+$("m_phone").addEventListener("input",waLink);$("m_text").addEventListener("input",waLink);
+$("m_wa").addEventListener("click",e=>{if($("m_wa").getAttribute("href")==="#")e.preventDefault()});
+$("m_copy").onclick=async()=>{try{await navigator.clipboard.writeText($("m_text").value)}catch(e){$("m_text").select();document.execCommand("copy")}$("m_copy").textContent="تم النسخ";setTimeout(()=>$("m_copy").textContent="نسخ النص",1500)};
+/* sheet */
+let C=store.get("mv_customers",[]);
+STATUSES.forEach(s=>{$("s_status").add(new Option(s,s))});
+$("s_filter").add(new Option("كل الحالات",""));STATUSES.forEach(s=>$("s_filter").add(new Option(s,s)));
+let editId=null;
+function addCust(c){C.unshift(Object.assign({id:Date.now()+Math.random()},c));store.set("mv_customers",C);render()}
+$("s_add").onclick=()=>{
+ const c={name:$("s_name").value.trim(),phone:$("s_phone").value.trim(),from:$("s_from").value.trim(),to:$("s_to").value.trim(),date:$("s_date").value,price:$("s_price").value.trim(),status:$("s_status").value};
+ if(!c.name&&!c.phone)return;
+ if(editId){C=C.map(x=>x.id===editId?Object.assign(x,c):x);editId=null;store.set("mv_customers",C);render()}else addCust(c);
+ ["s_name","s_phone","s_from","s_to","s_date","s_price"].forEach(i=>$(i).value="");$("s_add").textContent="إضافة / تحديث";
+};
+function render(){
+ const f=$("s_filter").value,q=$("s_search").value.trim();
+ const rows=C.filter(c=>(!f||c.status===f)&&(!q||(c.name+c.phone).includes(q)));
+ $("s_count").textContent=`${rows.length} من ${C.length} طلب`;
+ const L=$("s_list");L.innerHTML="";
+ rows.forEach(c=>{
+  const d=document.createElement("div");d.className="cust";
+  const h=document.createElement("h3");h.textContent=c.name||"(بدون اسم)";
+  const m=document.createElement("div");m.className="meta";
+  m.textContent=[c.phone,(c.from||c.to)?`${c.from||"؟"} ← ${c.to||"؟"}`:"",c.date,c.price?c.price+" "+S.currency:""].filter(Boolean).join(" • ");
+  const t=document.createElement("span");t.className="tag";t.textContent=c.status;
+  const a=document.createElement("div");a.className="acts";
+  const mk=(txt,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className="btn sm "+cls;b.textContent=txt;b.onclick=fn;a.appendChild(b)};
+  mk("تعديل","alt",()=>{editId=c.id;$("s_name").value=c.name;$("s_phone").value=c.phone;$("s_from").value=c.from;$("s_to").value=c.to;$("s_date").value=c.date;$("s_price").value=c.price;$("s_status").value=c.status;$("s_add").textContent="حفظ التعديل";window.scrollTo(0,0)});
+  mk("رسالة متابعة","alt",()=>{$("m_name").value=c.name;$("m_phone").value=c.phone;$("m_date").value=c.date;$("m_price").value=c.price?c.price+" "+S.currency:"";fillMsg();tab("msg");window.scrollTo(0,0)});
+  mk("حذف","red",function(){if(this.dataset.s){C=C.filter(x=>x.id!==c.id);store.set("mv_customers",C);render()}else{this.dataset.s=1;this.textContent="اضغط للتأكيد"}});
+  d.append(h,m,t,a);L.appendChild(d);
+ });
+}
+$("s_filter").onchange=render;$("s_search").oninput=render;
+$("s_csv").onclick=()=>{
+ const esc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+ const csv=["الاسم,الجوال,من,إلى,الموعد,السعر,الحالة",...C.map(c=>[c.name,c.phone,c.from,c.to,c.date,c.price,c.status].map(esc).join(","))].join("\n");
+ const b=$("s_csvbox");b.style.display="block";b.value=csv;b.select();
+ try{navigator.clipboard.writeText(csv)}catch(e){try{document.execCommand("copy")}catch(_){}}
+};
+/* prices */
+$("p_save").onclick=()=>{
+ S=Object.assign({},S,{business:$("p_biz").value.trim()||DEFAULTS.business,whatsapp:$("p_wa").value.replace(/\D/g,""),currency:$("p_cur").value.trim()||"ريال",perRoom:num($("p_room").value),perKm:num($("p_km").value),perFloor:num($("p_floor").value),packPerRoom:num($("p_pack").value),minOrder:num($("p_min").value),spread:num($("p_spread").value),isSample:false});
+ store.set("mv_settings",S);applyS();fillMsg();render();$("p_msg").textContent="تم الحفظ.";
+};
+$("p_reset").onclick=()=>{S=Object.assign({},DEFAULTS);store.set("mv_settings",{});applyS();fillMsg();$("p_msg").textContent="تم الاسترجاع.";};
+applyS();fillMsg();render();
+</script>
+</body>
+</html>
