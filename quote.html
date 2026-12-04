@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب عرض سعر نقل عفش في جدة | شركة نقل عفش بجدة التميز</title>
+<meta name="description" content="اطلب عرض سعر لنقل عفشك داخل جدة من شركة التميز: اكتب الأحياء وعدد الغرف والدور ويصلك الرد على واتساب.">
+<link rel="canonical" href="https://tamayoz-jeddah-moving.github.io/quote.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a2a1d">
+<style>
+:root{--g:#0b5d3b;--d:#0a2a1d;--y:#f5b800;--bg:#f6f8f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1b1b1b;line-height:1.8}
+header{background:var(--d);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a{color:var(--y);text-decoration:none;font-weight:700}
+main{max-width:640px;margin:0 auto;padding:24px 16px 60px}
+h1{color:var(--g);font-size:1.5rem;line-height:1.5;margin:0 0 8px}
+form{background:#fff;padding:18px;border-radius:10px;box-shadow:0 1px 4px #0001}
+label{display:block;margin:10px 0 2px;font-weight:700}
+input,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:6px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px}.chk input{width:auto}.chk label{margin:0}
+button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:8px;background:#25d366;color:#0a2a1d;font:inherit;font-weight:700;cursor:pointer}
+.small{font-size:.9rem;color:#555}
+footer{text-align:center;padding:20px;color:#555}
+</style>
+</head>
+<body>
+<header><strong>شركة نقل عفش بجدة التميز</strong><a href="./">العودة إلى الموقع الرئيسي</a></header>
+<main>
+<h1>اطلب عرض سعر لنقل العفش في جدة</h1>
+<p>اكتب تفاصيل نقلك ويصل طلبك إلى واتساب الشركة جاهزاً للإرسال. نرد عليك بالسعر بعد معرفة حجم العفش وعدد القطع والمسافة وهل يوجد مصعد.</p>
+<form id="f">
+<label for="n">الاسم</label><input id="n" autocomplete="name" required>
+<div class="row"><div><label for="a">النقل من (الحي)</label><input id="a" required></div><div><label for="b">النقل إلى (الحي)</label><input id="b" required></div></div>
+<div class="row"><div><label for="r">عدد الغرف</label><input id="r" type="number" min="1" value="3"></div><div><label for="d">الموعد المطلوب</label><input id="d" type="date"></div></div>
+<div class="row"><div><label for="f1">الدور الحالي</label><input id="f1" type="number" min="0" value="0"></div><div><label for="f2">الدور الجديد</label><input id="f2" type="number" min="0" value="0"></div></div>
+<div class="chk"><input id="lift" type="checkbox"><label for="lift">يوجد مصعد</label></div>
+<div class="chk"><input id="pack" type="checkbox"><label for="pack">أحتاج فك وتركيب وتغليف</label></div>
+<label for="m">ملاحظات (قطع كبيرة، زجاج، أجهزة)</label><textarea id="m" rows="3"></textarea>
+<button type="submit">إرسال الطلب عبر واتساب</button>
+<p class="small">هذا طلب عرض سعر فقط، ولا يوجد سعر ثابت قبل معرفة التفاصيل.</p>
+</form>
+</main>
+<footer>© شركة نقل عفش بجدة التميز - جدة</footer>
+<script>
+/* رقم واتساب الشركة بالصيغة الدولية - غيّره هنا فقط */
+var WHATSAPP="201143365403";
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var v=function(i){return document.getElementById(i).value};
+var t="السلام عليكم، أريد عرض سعر لنقل عفش.\nالاسم: "+v('n')+"\nمن: "+v('a')+"\nإلى: "+v('b')+"\nعدد الغرف: "+v('r')+"\nالموعد: "+(v('d')||"غير محدد")+"\nالدور الحالي: "+v('f1')+" - الدور الجديد: "+v('f2')+"\nمصعد: "+(document.getElementById('lift').checked?"نعم":"لا")+"\nفك وتركيب وتغليف: "+(document.getElementById('pack').checked?"نعم":"لا")+"\nملاحظات: "+v('m');
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t),"_blank")});
+</script>
+</body></html>
