@@ -28,7 +28,9 @@
 :root{--g:#0b5d3b;--d:#0a2a1d;--y:#f5b800;--bg:#f6f8f7}
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1b1b1b;line-height:1.8}
-header{background:var(--d);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header{background:var(--d);color:#fff;padding:14px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.toolsbar{background:var(--d);margin:0;text-align:center;padding:2px 20px 16px}
+.toolsbtn{display:inline-block;background:var(--y);color:#1b1b1b;padding:10px 32px;border-radius:24px;font-weight:700;font-size:1.1rem;text-decoration:none}
 header strong{font-size:1.15rem}
 header a{color:var(--y);text-decoration:none;font-weight:700;direction:ltr;unicode-bidi:embed}
 .btn{display:inline-block;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;margin:4px}
@@ -198,8 +200,9 @@ details p{margin:8px 0 0}
 <body>
 <header role="banner">
 <strong>شركة نقل عفش بجدة التميز</strong>
-<span><a href="tools.html" style="margin-inline-end:12px">أدوات النقل</a>متاحون 24 ساعة / 7 أيام - <a href="tel:+201143365403">01143365403</a></span>
+<span class="hours">متاحون 24 ساعة / 7 أيام - <a href="tel:+201143365403">01143365403</a></span>
 </header>
+<p class="toolsbar"><a class="toolsbtn" href="tools.html">أدوات النقل</a></p>
 
 <div class="hero">
 <h1>شركة نقل عفش بجدة التميز: نقل وتغليف وفك وتركيب الأثاث داخل جدة</h1>
