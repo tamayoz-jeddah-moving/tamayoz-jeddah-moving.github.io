@@ -57,3 +57,9 @@ ul.tk{grid-template-columns:1fr;gap:9px}
 .hd-cta{display:none}
 .hero.hero-full{min-height:calc(100svh - 76px);padding-top:26px}
 }
+
+/* hero list on the photo + no duplicate photos inside the photo hero */
+.hero.hero-photo .hero-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.hero.hero-photo .hero-list li{color:#e4f2ea;font-weight:600;line-height:1.75;display:flex;gap:9px;align-items:flex-start}
+.hero.hero-photo .hero-list li::before{content:"\2713";color:#7fe0c0;font-weight:800;flex:none}
+@media(max-width:900px){.hero.hero-photo .hero-media{display:none}}
