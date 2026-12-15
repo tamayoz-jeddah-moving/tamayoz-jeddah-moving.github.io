@@ -72,3 +72,18 @@ main{padding-inline:22px}
 .hero.hero-full{margin-inline:-22px}
 footer .wrap{padding-inline:22px}
 }
+
+/* centered, comfortable measure on phones */
+@media(max-width:900px){
+.wrap{padding-inline:26px}
+main{padding-inline:26px}
+.hero.hero-full{margin-inline:-26px}
+.hero.hero-photo:not(.hero-full){padding-inline:26px}
+footer .wrap{padding-inline:26px}
+.hero.hero-photo{text-align:center}
+.hero.hero-photo h1{margin-inline:auto;max-width:20em}
+.hero.hero-photo .lead,.hero.hero-photo>p{margin-inline:auto;max-width:30em}
+.hero.hero-photo .btn-row{justify-content:center}
+.hero.hero-photo .hero-list{margin-inline:auto;max-width:32em;text-align:start}
+main>p,main>ul,main>ol,main>h2,main>h3,main>figure,main>.box,main>.nap{max-width:38em;margin-inline:auto}
+}
