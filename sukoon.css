@@ -63,3 +63,11 @@ ul.tk{grid-template-columns:1fr;gap:9px}
 .hero.hero-photo .hero-list li{color:#e4f2ea;font-weight:600;line-height:1.75;display:flex;gap:9px;align-items:flex-start}
 .hero.hero-photo .hero-list li::before{content:"\2713";color:#7fe0c0;font-weight:800;flex:none}
 @media(max-width:900px){.hero.hero-photo .hero-media{display:none}}
+
+/* horizontal breathing room on phones - nothing touches the screen edge */
+@media(max-width:900px){
+.wrap{padding-inline:22px}
+.hero.hero-photo:not(.hero-full){padding-inline:22px}
+main{padding-inline:22px}
+footer .wrap{padding-inline:22px}
+}
