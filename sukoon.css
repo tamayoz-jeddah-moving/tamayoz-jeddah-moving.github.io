@@ -1,4 +1,5 @@
 /* ===== Sakan-style skin for the moving site (2026-12-15) ===== */
+:root{--green:#0b5d3b;--ink:#0b3a27;--line:#e2e8e3}
 html{scroll-padding-top:78px;scroll-padding-bottom:96px}
 section,h1,h2,h3,.sec-head,footer{scroll-margin-top:78px}
 
