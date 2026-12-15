@@ -42,3 +42,18 @@ ul.tk{grid-template-columns:1fr;gap:9px}
 .lm-grid{grid-template-columns:1fr;gap:16px}
 .lm-map iframe{height:240px}
 }
+
+/* ---- compact phone header + single-line top strip ---- */
+@media(max-width:760px){
+.topbar{font-size:.75rem}
+.topbar .wrap{min-height:0;padding-block:3px;justify-content:center;gap:0}
+.topbar .wrap>span:first-child{display:none}
+.topbar .wrap>span:last-child{white-space:nowrap}
+.hdr-in{min-height:54px;gap:8px;padding-block:4px}
+.mark{width:34px;height:34px;border-radius:10px}
+.brand{gap:8px}
+.brand b{font-size:.9rem;line-height:1.25}
+.brand small{font-size:.66rem;line-height:1.2}
+.hd-cta{display:none}
+.hero.hero-full{min-height:calc(100svh - 76px);padding-top:26px}
+}
