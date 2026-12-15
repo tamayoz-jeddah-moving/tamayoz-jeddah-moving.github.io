@@ -69,5 +69,6 @@ ul.tk{grid-template-columns:1fr;gap:9px}
 .wrap{padding-inline:22px}
 .hero.hero-photo:not(.hero-full){padding-inline:22px}
 main{padding-inline:22px}
+.hero.hero-full{margin-inline:-22px}
 footer .wrap{padding-inline:22px}
 }
