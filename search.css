@@ -53,5 +53,9 @@ body:has(.mbar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .langstrip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:5px 12px;padding-top:calc(5px + env(safe-area-inset-top));background:#0a2a1d;color:#cfe9dc;font-size:.82rem;line-height:1.2}
 .langstrip-tel{color:#f5b800;font-weight:700;text-decoration:none;white-space:nowrap}
 .langstrip-tel bdi{font-weight:800}
-.langstrip .lang-hd{background:transparent;border-color:rgba(255,255,255,.5);color:#f5b800}
+.langstrip .lang-hd{background:rgba(245,184,0,.16);border:1.5px solid #f5b800;color:#f5b800;width:32px;height:32px;border-radius:50%;overflow:hidden;line-height:1;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.langstrip .lang-hd-wide{width:auto;min-width:52px;padding:0 10px;border-radius:999px;font-size:.7rem}
 @media(max-width:420px){.langstrip{font-size:.78rem;padding:5px 10px;padding-top:calc(5px + env(safe-area-inset-top))}.langstrip-tel{font-size:.78rem}}
+
+.langstrip{padding-inline:14px}
+@media(max-width:420px){.langstrip{padding-inline:14px}.langstrip .lang-hd{width:30px;height:30px;font-size:.7rem}}
