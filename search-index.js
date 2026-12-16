@@ -1,5 +1,7 @@
 /* Site search index: one entry per page. Extend by adding rows here. */
 window.SUKOON_SEARCH = [
+{u:"/en/",t:"Furniture moving in Jeddah (English)",d:"Packing, dismantling, reassembly and storage across Jeddah, 24 hours.",k:"furniture moving company jeddah movers packing dismantling reassembly storage english"},
+
 {u:"/",t:"نقل عفش بجدة",d:"نقل وتغليف وفك وتركيب الأثاث في كل أحياء جدة على مدار 24 ساعة.",k:"نقل عفش بجدة شركة سكون نقل اثاث عفش جدة الرئيسية تغليف فك تركيب moving company jeddah"},
 {u:"/quote.html",t:"طلب عرض سعر نقل عفش",d:"اكتب الحي وعدد الغرف والدور ويصلك الرد على واتساب.",k:"عرض سعر طلب تسعير تكلفة كم السعر quote price"},
 {u:"/naql-athath-shaqaq-jeddah.html",t:"نقل أثاث الشقق بجدة",d:"نقل شقة كاملة: تغليف وفك وتركيب وترتيب في المكان الجديد.",k:"نقل اثاث شقق شقة سكن عمارة عفش بيت apartments flat"},
