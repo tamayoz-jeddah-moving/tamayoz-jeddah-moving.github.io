@@ -43,7 +43,15 @@ body.sr-lock{overflow:hidden}
 .mbar{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 -2px 12px rgba(6,24,16,.14)}
 body:has(.mbar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(max-width:420px){body:has(.mbar){padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
-.lang-hd{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 9px;border-radius:999px;border:1px solid #cfdcd4;background:#fff;color:#0b5d3b;font-weight:800;font-size:.78rem;text-decoration:none;flex:0 0 auto;margin-inline-start:8px;letter-spacing:.02em}
+.lang-hd{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #cfdcd4;background:#fff;color:#0b5d3b;font-weight:800;font-size:.68rem;text-decoration:none;flex:0 0 auto;margin-inline-start:4px;letter-spacing:.02em;line-height:1}
 .lang-hd:hover{background:#f3f7f4}
 .hd2 .lang-hd{background:#fff;border-color:#1b4b38}
-@media(max-width:420px){.lang-hd{height:34px;padding:0 8px;font-size:.74rem;margin-inline-start:6px}}
+@media(max-width:420px){.lang-hd{width:28px;height:28px;font-size:.66rem;margin-inline-start:4px}}
+.brand,.hd2-brand{min-width:0;flex:0 1 auto}
+.lang-hd-wide{width:auto;padding:0 9px;border-radius:999px;font-size:.7rem}
+@media(max-width:420px){.lang-hd-wide{width:auto;padding:0 8px;font-size:.68rem}}
+.langstrip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:5px 12px;padding-top:calc(5px + env(safe-area-inset-top));background:#0a2a1d;color:#cfe9dc;font-size:.82rem;line-height:1.2}
+.langstrip-tel{color:#f5b800;font-weight:700;text-decoration:none;white-space:nowrap}
+.langstrip-tel bdi{font-weight:800}
+.langstrip .lang-hd{background:transparent;border-color:rgba(255,255,255,.5);color:#f5b800}
+@media(max-width:420px){.langstrip{font-size:.78rem;padding:5px 10px;padding-top:calc(5px + env(safe-area-inset-top))}.langstrip-tel{font-size:.78rem}}
