@@ -40,11 +40,41 @@ footer{background:var(--d);color:#cfe;text-align:center;padding:20px;font-size:.
 footer a{color:#cfe}
 </style>
 <link rel="stylesheet" href="sukoon.css?v=3">
+
+<style id="mn-css">
+header{position:relative}
+.mnbtn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;border:1px solid #e2e8e3;background:#fff;color:#0b3a27;cursor:pointer;padding:0;margin-inline-start:8px}
+.mnbtn:hover{background:#f3f7f4}
+.mnbtn svg{width:22px;height:22px}
+.mnbtn-abs{position:absolute;top:8px;left:10px;margin:0}
+.mn{position:fixed;inset:0;z-index:9999;display:none}
+.mn[data-open="true"]{display:block}
+.mn-ov{position:absolute;inset:0;background:rgba(6,26,18,.5);opacity:0;transition:opacity .22s ease}
+.mn-pan{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(86vw,340px);background:#fff;box-shadow:0 0 40px rgba(0,0,0,.28);transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.8,.3,1);display:flex;flex-direction:column;overflow-y:auto}
+.mn[data-open="true"] .mn-ov{opacity:1}
+.mn[data-open="true"] .mn-pan{transform:translateX(0)}
+.mn-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#0b5d3b,#0a2a1d);color:#fff;padding:16px}
+.mn-brand{font-weight:800;font-size:1rem;line-height:1.45}
+.mn-brand small{display:block;font-weight:400;font-size:.72rem;color:#cfe9dc;margin-top:3px}
+.mn-x{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.05rem;line-height:1;cursor:pointer}
+.mn-body{padding:8px 0 26px}
+.mn-nav{display:flex;flex-direction:column}
+.mn-nav a{display:block;padding:13px 18px;color:#12332a;text-decoration:none;font-weight:700;font-size:1rem;border-bottom:1px solid #eef2ef}
+.mn-nav a:hover{background:#f3f7f4}
+.mn-nav a[aria-current="page"]{background:#fdf3d4;color:#0b5d3b;box-shadow:inset -4px 0 0 #f5b800}
+.mn-hr{height:1px;background:#e2e8e3;margin:10px 18px}
+.mn-lbl{display:block;padding:12px 18px 6px;font-size:.78rem;font-weight:800;color:#6b7f74}
+.mn-sub a{padding-inline-start:34px;font-weight:600;font-size:.95rem;color:#28463a;border-bottom:1px solid #f3f6f4}
+.mn-cta{display:block;margin:16px 18px 0;background:#0b5d3b;color:#fff;text-align:center;padding:13px;border-radius:12px;font-weight:800;text-decoration:none}
+.mn-cta:hover{background:#0a4b30}
+body.mn-lock{overflow:hidden}
+</style>
 </head>
 <body>
 <header>
 <strong>شركة سكون لنقل العفش بجدة</strong><br>
-<a href="tel:+201143365403" dir="ltr"><bdi dir="ltr">+20 114 336 5403</bdi></a> · <a href="/">الرئيسية</a> · <a href="quote.html">طلب عرض سعر</a>
+<a href="tel:+201143365403" dir="ltr"><bdi dir="ltr">+20 114 336 5403</bdi></a> · <a href="/">الرئيسية</a> · <a href="maqalat.html">المقالات</a> · <a href="quote.html">طلب عرض سعر</a>
+<button class="mnbtn mnbtn-abs" type="button" aria-label="فتح القائمة" aria-controls="mn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </header>
 
 <div class="hero hero-photo">
@@ -157,5 +187,72 @@ function fading(){b.classList.add('is-scrolling');clearTimeout(t);t=setTimeout(f
 function update(){var y=window.pageYOffset||document.documentElement.scrollTop||0;if(y>320){b.classList.remove('is-hidden')}else{b.classList.add('is-hidden')}fading()}
 window.addEventListener('scroll',function(){if(raf)return;raf=true;requestAnimationFrame(function(){raf=false;update()})},{passive:true});
 window.addEventListener('touchmove',fading,{passive:true});
-update();})();</script></body>
+update();})();</script><div class="mn" id="mn">
+  <div class="mn-ov" data-mn-close></div>
+  <aside class="mn-pan" role="dialog" aria-modal="true" aria-labelledby="mn-t">
+    <div class="mn-top">
+      <span class="mn-brand" id="mn-t">شركة سكون لنقل العفش بجدة<small>نقل وتغليف وفك وتركيب في جدة</small></span>
+      <button class="mn-x" type="button" data-mn-close aria-label="إغلاق القائمة">&#10005;</button>
+    </div>
+    <div class="mn-body">
+      <nav class="mn-nav" aria-label="القائمة الرئيسية">
+        <a href="/">الرئيسية</a>
+        <div class="mn-hr"></div>
+        <span class="mn-lbl">خدماتنا</span>
+        <div class="mn-sub">
+          <a href="naql-athath-shaqaq-jeddah.html">نقل أثاث الشقق بجدة</a>
+          <a href="fakk-w-tarkeeb.html">فك وتركيب الأثاث</a>
+          <a href="taghleef-athath.html">تغليف الأثاث</a>
+          <a href="takhzeen-athath.html">تخزين الأثاث</a>
+          <a href="naql-makatib.html">نقل المكاتب والشركات</a>
+          <a href="raf-w-tanzeel.html" aria-current="page">رفع وتنزيل الأثاث</a>
+          <a href="mintaqat-khidma.html">مناطق الخدمة في جدة</a>
+        </div>
+        <div class="mn-hr"></div>
+        <a href="/#gallery">من أعمالنا</a>
+        <a href="maqalat.html">المقالات</a>
+        <a href="/#about">من نحن</a>
+        <a href="/#contact">اتصل بنا</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </nav>
+      <a class="mn-cta" href="tel:+201143365403">اتصل الآن: +20 114 336 5403</a>
+    </div>
+  </aside>
+</div>
+<script>
+(function(){
+  var btn=document.querySelector('.mnbtn'), mn=document.getElementById('mn');
+  if(!btn||!mn) return;
+  var last=null;
+  function open(){
+    last=document.activeElement;
+    mn.setAttribute('data-open','true');
+    btn.setAttribute('aria-expanded','true');
+    document.body.classList.add('mn-lock');
+    var f=mn.querySelector('.mn-x');
+    if(f) f.focus();
+  }
+  function close(){
+    mn.removeAttribute('data-open');
+    btn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('mn-lock');
+    if(last&&last.focus) last.focus();
+  }
+  btn.addEventListener('click',open);
+  mn.addEventListener('click',function(e){ if(e.target.hasAttribute('data-mn-close')) close(); });
+  document.addEventListener('keydown',function(e){
+    var isOpen=mn.getAttribute('data-open')==='true';
+    if(!isOpen) return;
+    if(e.key==='Escape'){ close(); return; }
+    if(e.key==='Tab'){
+      var f=mn.querySelectorAll('a[href],button');
+      if(!f.length) return;
+      var first=f[0], lastEl=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); lastEl.focus(); }
+      else if(!e.shiftKey&&document.activeElement===lastEl){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
 </html>
