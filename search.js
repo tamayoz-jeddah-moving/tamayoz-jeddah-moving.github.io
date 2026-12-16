@@ -111,6 +111,7 @@
     var out = [];
     if (toks.length) {
       for (var i = 0; i < RAW.length; i++) {
+        if ((RAW[i].u.indexOf('/en/') === 0) !== isEn) continue;
         var sc = score(RAW[i], toks, q);
         if (sc >= 0) out.push({ e: RAW[i], s: sc });
       }
