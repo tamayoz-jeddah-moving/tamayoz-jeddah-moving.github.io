@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0C5D3C"/><stop offset="1" stop-color="#07301F"/></linearGradient></defs>
+<rect x="0" y="0" width="1024" height="1024" rx="232" fill="url(#bg)"/>
+<g transform="translate(163.84,173.65) scale(0.6800)"><path d="M512,0 L742,196 L708,196 L708,318 L316,318 L316,196 L282,196 Z M382,380 m-58,0 a58,58 0 1,0 116,0 a58,58 0 1,0 -116,0 Z M642,380 m-58,0 a58,58 0 1,0 116,0 a58,58 0 1,0 -116,0 Z" fill="#D9B14A"/></g>
+<text x="512" y="850" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="200" fill="#D9B14A">Sakoon</text>
+</svg>
