@@ -12,8 +12,8 @@
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
   }
-  var IDX = (window.SUKOON_SEARCH || []).map(function (e) {
-    return { u: e.u, t: e.t, d: e.d, h: nz(e.t + ' ' + e.k + ' ' + e.d) };
+  var RAW = (window.SUKOON_SEARCH || []).map(function (e) {
+    return { u: e.u, t: e.t, d: e.d, nt: nz(e.t), nh: nz((e.h || '')), nb: nz((e.b || '') + ' ' + (e.d || '')) };
   });
   var isEn = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
   var T = isEn
@@ -54,23 +54,74 @@
     built = true;
   }
 
+  // Scoring: exact phrase in the title beats the same phrase in a heading,
+  // which beats a body hit. Every token must appear somewhere on the page,
+  // otherwise the page is not a match at all.
+  function score(e, toks, phrase) {
+    var s = 0, i, n;
+    for (i = 0; i < toks.length; i++) {
+      var t = toks[i], hit = false;
+      n = (e.nt.split(t).length - 1); if (n) { s += 12 * n; hit = true; }
+      n = (e.nh.split(t).length - 1); if (n) { s += 6 * n; hit = true; }
+      n = (e.nb.split(t).length - 1); if (n) { s += 2 * Math.min(n, 4); hit = true; }
+      if (!hit) return -1;
+    }
+    if (phrase) {
+      if (e.nt.indexOf(phrase) !== -1) s += 40;
+      if (e.nh.indexOf(phrase) !== -1) s += 20;
+      if (e.nb.indexOf(phrase) !== -1) s += 10;
+    }
+    return s;
+  }
+
+  function mark(text) {
+    var frag = document.createDocumentFragment();
+    var n = text || '';
+    var low = n.toLowerCase();
+    var spans = [];
+    toksNow.forEach(function (t) {
+      if (!t) return;
+      var i = 0;
+      while ((i = low.indexOf(t, i)) !== -1) { spans.push([i, i + t.length]); i += t.length; }
+    });
+    spans.sort(function (a, b) { return a[0] - b[0]; });
+    var merged = [], cur;
+    spans.forEach(function (sp) {
+      if (cur && sp[0] <= cur[1]) { cur[1] = Math.max(cur[1], sp[1]); }
+      else { cur = [sp[0], sp[1]]; merged.push(cur); }
+    });
+    var pos = 0;
+    merged.forEach(function (sp) {
+      if (sp[0] > pos) frag.appendChild(document.createTextNode(n.slice(pos, sp[0])));
+      var m = document.createElement('mark');
+      m.textContent = n.slice(sp[0], sp[1]);
+      frag.appendChild(m);
+      pos = sp[1];
+    });
+    if (pos < n.length) frag.appendChild(document.createTextNode(n.slice(pos)));
+    return frag;
+  }
+
+  var toksNow = [];
+
   function render() {
     var q = nz(input.value);
-    var toks = q ? q.split(' ') : [];
+    var toks = q ? q.split(' ').filter(Boolean) : [];
+    toksNow = toks;
     var out = [];
-    for (var i = 0; i < IDX.length; i++) {
-      var e = IDX[i], ok = true;
-      for (var j = 0; j < toks.length; j++) {
-        if (e.h.indexOf(toks[j]) === -1) { ok = false; break; }
+    if (toks.length) {
+      for (var i = 0; i < RAW.length; i++) {
+        var sc = score(RAW[i], toks, q);
+        if (sc >= 0) out.push({ e: RAW[i], s: sc });
       }
-      if (ok) out.push(e);
-      if (out.length >= 8) break;
+      out.sort(function (a, b) { return b.s - a.s; });
+      out = out.slice(0, 10).map(function (o) { return o.e; });
     }
     res.innerHTML = '';
     if (!out.length) {
       var p = document.createElement('div');
       p.className = 'sr-empty';
-      p.textContent = T.none + ' «' + input.value.trim() + '»';
+      p.textContent = toks.length ? T.none + ' «' + input.value.trim() + '»' : T.ph;
       res.appendChild(p);
       return;
     }
@@ -79,10 +130,10 @@
       a.href = e.u;
       a.setAttribute('role', 'option');
       var b = document.createElement('b');
-      b.textContent = e.t;
-      var s = document.createElement('span');
-      s.textContent = e.d;
-      a.appendChild(b); a.appendChild(s);
+      b.appendChild(mark(e.t));
+      var s2 = document.createElement('span');
+      s2.appendChild(mark(e.d));
+      a.appendChild(b); a.appendChild(s2);
       res.appendChild(a);
     });
   }
