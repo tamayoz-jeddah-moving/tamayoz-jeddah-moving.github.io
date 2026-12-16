@@ -59,3 +59,5 @@ body:has(.mbar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 .langstrip{padding-inline:14px}
 @media(max-width:420px){.langstrip{padding-inline:14px}.langstrip .lang-hd{width:auto;height:30px;padding:0 11px;font-size:.72rem}}
+
+@media(max-width:420px){.langstrip{padding-inline:12px;gap:6px}html[lang=en] .langstrip-tel{font-size:.7rem}.langstrip-tel{font-size:.74rem}}
