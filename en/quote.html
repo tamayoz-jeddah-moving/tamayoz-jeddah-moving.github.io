@@ -59,7 +59,7 @@ header{position:relative}
 .mn-nav a:hover{background:#f3f7f4}
 .mn-nav a[aria-current="page"]{background:#fdf3d4;color:#0b5d3b;box-shadow:inset -4px 0 0 #f5b800}
 .mn-hr{height:1px;background:#e2e8e3;margin:10px 18px}
-.mn-lbl{display:block;padding:12px 18px 6px;font-size:.78rem;font-weight:800;color:#6b7f74}
+.mn-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0;padding:13px 18px;background:none;border:0;border-bottom:1px solid #eef2ef;font:inherit;font-size:1rem;font-weight:700;color:#12332a;text-align:start;cursor:pointer}.mn-lbl:hover{background:#f3f7f4}.mn-lbl .mn-chev{flex:0 0 auto;transition:transform .18s ease;color:#0b5d3b}.mn-lbl[aria-expanded="true"] .mn-chev{transform:rotate(180deg)}.mn-sub[hidden]{display:none}
 .mn-sub a{padding-inline-start:34px;font-weight:600;font-size:.95rem;color:#28463a;border-bottom:1px solid #f3f6f4}
 .mn-cta{display:block;margin:16px 18px 0;background:#0b5d3b;color:#fff;text-align:center;padding:13px;border-radius:12px;font-weight:800;text-decoration:none}
 .mn-cta:hover{background:#0a4b30}
@@ -166,8 +166,8 @@ update();})();</script><div class="mn" id="mn">
       <nav class="mn-nav" aria-label="Sukoon Furniture Movers in Jeddah">
         <a href="./">Home</a>
         <div class="mn-hr"></div>
-        <span class="mn-lbl">Our services</span>
-        <div class="mn-sub">
+        <button class="mn-lbl" type="button" aria-expanded="false" aria-controls="mn-svc">Our services<svg class="mn-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mn-sub" id="mn-svc" hidden>
           <a href="naql-athath-shaqaq-jeddah.html">Apartment furniture moving in Jeddah</a>
           <a href="fakk-w-tarkeeb.html">Furniture dismantling and reassembly</a>
           <a href="taghleef-athath.html">Furniture packing</a>
@@ -226,4 +226,5 @@ update();})();</script><div class="mn" id="mn">
 <script src="../search-index.js" defer></script>
 <script src="../search.js" defer></script>
 <script id="langset">(function(){var b=document.querySelector("a.lang-hd");if(!b)return;b.addEventListener("click",function(){try{var v=b.getAttribute("hreflang")||((location.pathname.indexOf("/en/")===0)?"ar":"en");localStorage.setItem("sukoon_lang",v);document.cookie="sukoon_lang="+v+";path=/;max-age=31536000;SameSite=Lax"}catch(e){}})})();</script>
+<script id="mnacc">(function(){var b=document.querySelector(".mn-lbl[aria-controls='mn-svc']"),p=document.getElementById("mn-svc");if(!b||!p)return;b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");if(open){p.setAttribute("hidden","")}else{p.removeAttribute("hidden")}})})();</script>
 </body></html>
