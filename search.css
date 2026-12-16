@@ -34,3 +34,12 @@ body.sr-lock{overflow:hidden}
 .lang:hover{background:rgba(255,255,255,.12)}
 .lang-mn{display:block;margin:8px 18px 0;padding:11px 12px;border-radius:10px;border:1px solid #d7e5dc;color:#0b5d3b;font-weight:700;text-decoration:none;text-align:center}
 .lang-mn:hover{background:#f3f7f4}
+/* sticky header */
+.hdr,.hd2{position:sticky;top:0;z-index:900}
+.hdr{background:#fff}
+.hd2{background:#0a2a1d}
+.hdr.is-stuck,.hd2.is-stuck{box-shadow:0 2px 10px rgba(6,24,16,.18)}
+/* bottom action bar: opaque, and nothing readable behind it */
+.mbar{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 -2px 12px rgba(6,24,16,.14)}
+body:has(.mbar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(max-width:420px){body:has(.mbar){padding-bottom:calc(72px + env(safe-area-inset-bottom))}}

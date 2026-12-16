@@ -107,6 +107,16 @@
     if (btns[0]) btns[0].focus();
   }
 
+
+  function stuck() {
+    var hd = document.querySelector('.hdr, .hd2');
+    if (!hd) return;
+    var on = window.scrollY > 4;
+    if (on !== hd.classList.contains('is-stuck')) hd.classList.toggle('is-stuck', on);
+  }
+  window.addEventListener('scroll', stuck, { passive: true });
+  stuck();
+
   function ready() {
     btns = [].slice.call(document.querySelectorAll('.srch-btn'));
     btns.forEach(function (b) {
@@ -119,6 +129,7 @@
     }, true);
     if (location.hash === '#search') open();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
-  else ready();
+  function boot(){ ready(); stuck(); window.addEventListener('scroll', stuck, {passive:true}); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
