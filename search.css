@@ -29,3 +29,8 @@ body.sr-lock{overflow:hidden}
   .brand{min-width:0;margin-inline-end:2px}
   .hdr-in,.hd2-in{gap:6px}
 }
+
+.lang{display:inline-block;margin-inline-start:8px;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#f5b800;font-weight:700;font-size:.78rem;text-decoration:none;white-space:nowrap}
+.lang:hover{background:rgba(255,255,255,.12)}
+.lang-mn{display:block;margin:8px 18px 0;padding:11px 12px;border-radius:10px;border:1px solid #d7e5dc;color:#0b5d3b;font-weight:700;text-decoration:none;text-align:center}
+.lang-mn:hover{background:#f3f7f4}
