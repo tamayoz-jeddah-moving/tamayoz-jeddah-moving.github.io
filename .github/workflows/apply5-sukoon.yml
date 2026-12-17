@@ -1,0 +1,41 @@
+name: Cost article hero
+on: push
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          git config user.name "content-pass"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY'
+          import os, subprocess
+          def sh(*a):
+              print("+", " ".join(a)); subprocess.run(a, check=True)
+          sh("git","pull","--rebase","--autostash","origin","main")
+          page = "ma-yahdud-sier-naql-alfash-jeddah.html"
+          photo = "4-naql-athath-1.jpg"
+          s = open(page, encoding="utf-8").read()
+          if "hero-bg:" in s:
+              print("already set")
+          else:
+              rule = ('<style>/* hero-bg: page photo */ .hero.hero-photo{background:linear-gradient(180deg,rgba(4,26,20,.88) 0%,'
+                      'rgba(7,40,27,.72) 60%,rgba(7,40,27,.62) 100%),url(' + photo + ') center/cover no-repeat}</style>')
+              assert "</head>" in s
+              open(page, "w", encoding="utf-8").write(s.replace("</head>", rule + "\n</head>", 1))
+              print("hero set", page, photo)
+          for f in ("deploy5.py", ".github/workflows/apply5-sukoon.yml"):
+              if os.path.exists(f): os.remove(f)
+          sh("git","add","-A")
+          subprocess.run(["git","commit","-m","Cost article: hero photo"])
+          try:
+              sh("git","push")
+          except subprocess.CalledProcessError:
+              sh("git","pull","--rebase","--autostash","origin","main"); sh("git","push")
+          PY
