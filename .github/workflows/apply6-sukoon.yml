@@ -1,0 +1,75 @@
+name: Distinct article photos
+on: push
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          git config user.name "content-pass"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY'
+          import os, re, subprocess
+          def sh(*a):
+              print("+", " ".join(a)); subprocess.run(a, check=True)
+          sh("git","pull","--rebase","--autostash","origin","main")
+          def edit(p, fn):
+              s = open(p, encoding="utf-8").read(); n = fn(s)
+              if n == s: print("nochange", p)
+              else: open(p,"w",encoding="utf-8").write(n); print("edited", p)
+
+          HERO = {
+           "ma-yahdud-sier-naql-alfash-jeddah.html": ("4-naql-athath-1.jpg", "5-naql-athath-2.jpg"),
+           "en/ma-yahdud-sier-naql-alfash-jeddah.html": ("../4-naql-athath-1.jpg", "../5-naql-athath-2.jpg"),
+           "naql-athath-jeddah-riyadh.html": ("6-img-pallet.jpg", "9-raf-w-tanzeel-1.jpg"),
+           "en/naql-athath-jeddah-riyadh.html": ("../6-img-pallet.jpg", "../9-raf-w-tanzeel-1.jpg"),
+          }
+          for page, (old, new) in HERO.items():
+              def f(s, old=old, new=new):
+                  i = s.find("hero-bg: page photo")
+                  assert i >= 0, page
+                  j = s.find("url(" + old + ")", i)
+                  assert j >= 0, (page, old)
+                  return s[:j] + "url(" + new + ")" + s[j+len("url(" + old + ")"):]
+              edit(page, f)
+
+          MIST = {
+           "akhtaa-tutlif-alathath-athna-al-naql.html": ("6-taghleef-athath-1.jpg", "7-taghleef-athath-2.jpg"),
+           "en/akhtaa-tutlif-alathath-athna-al-naql.html": ("../6-taghleef-athath-1.jpg", "../7-taghleef-athath-2.jpg"),
+          }
+          OLD_ALT_AR = "خزانتان ملفوفتان بغلاف بلاستيكي أزرق وأمامهما كرتون تغليف"
+          NEW_ALT_AR = "دولاب ملفوف بغلاف بلاستيكي أزرق في منتصف غرفة جلوس وبجانبه مواد تغليف"
+          OLD_ALT_EN = "Two wardrobes wrapped in blue plastic film with a packing box in front"
+          NEW_ALT_EN = "A wardrobe wrapped in blue plastic film in the middle of a living room with packing materials beside it"
+          for page, (old, new) in MIST.items():
+              def f(s, old=old, new=new, en=page.startswith("en/")):
+                  n = s.replace(old, new)
+                  n = n.replace(OLD_ALT_EN if en else OLD_ALT_AR, NEW_ALT_EN if en else NEW_ALT_AR)
+                  return n
+              edit(page, f)
+
+          def card_fix(s, en):
+              i = s.find('href="akhtaa-tutlif-alathath-athna-al-naql.html"')
+              assert i >= 0
+              head, tail = s[:i], s[i:]
+              tail = tail.replace("6-taghleef-athath-1.jpg", "7-taghleef-athath-2.jpg", 1)
+              tail = tail.replace(OLD_ALT_EN if en else OLD_ALT_AR, NEW_ALT_EN if en else NEW_ALT_AR, 1)
+              return head + tail
+          edit("maqalat.html", lambda s: card_fix(s, False))
+          edit("en/maqalat.html", lambda s: card_fix(s, True))
+
+          for f in ("deploy6.py", ".github/workflows/apply6-sukoon.yml"):
+              if os.path.exists(f): os.remove(f)
+          sh("git","add","-A")
+          subprocess.run(["git","commit","-m","Articles: one distinct photo per article (hero, body, card)"])
+          try:
+              sh("git","push")
+          except subprocess.CalledProcessError:
+              sh("git","pull","--rebase","--autostash","origin","main"); sh("git","push")
+          PY
