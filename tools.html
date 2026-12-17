@@ -11,7 +11,7 @@
 body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--t);font-size:16px;line-height:1.6}
 header{background:var(--g);color:#fff;padding:14px 16px}
 header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:13px;opacity:.9}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
 nav button{flex:0 0 auto;border:1px solid var(--bd);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;color:var(--t)}
 nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
 main{max-width:720px;margin:0 auto;padding:14px 12px 60px}
@@ -30,7 +30,7 @@ textarea{min-height:120px}
 .res{background:var(--g2);border-radius:12px;padding:14px;text-align:center;margin-top:12px}
 .res b{font-size:26px;color:var(--g);display:block}
 .small{font-size:13px;color:var(--m)}
-.chk{display:flex;align-items:center;gap:8px;margin-top:10px}.chk input{width:auto}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px}.chk input{width:20px;height:20px;flex:0 0 auto}
 .list{display:grid;gap:10px}
 .cust{border:1px solid var(--bd);border-radius:12px;padding:10px;background:#fff}
 .cust h3{margin:0 0 4px;font-size:16px}
