@@ -945,6 +945,6 @@ update();})();</script><div class="mn" id="mn">
 </script>
 <script src="search-index.js" defer></script>
 <script src="search.js" defer></script>
-<script id="langset">(function(){var b=document.querySelector("a.lang-hd");if(!b)return;b.addEventListener("click",function(){try{var v=b.getAttribute("hreflang")||((location.pathname.indexOf("/en/")===0)?"ar":"en");localStorage.setItem("sukoon_lang",v);document.cookie="sukoon_lang="+v+";path=/;max-age=31536000;SameSite=Lax"}catch(e){}})})();</script>
+<script id="langset">(function(){var ls=document.querySelectorAll("a.lang-hd,a.lang-mn");for(var i=0;i<ls.length;i++){(function(b){b.addEventListener("click",function(){try{var v=b.getAttribute("hreflang")||((location.pathname.indexOf("/en/")===0)?"ar":"en");localStorage.setItem("sukoon_lang",v);document.cookie="sukoon_lang="+v+";path=/;max-age=31536000;SameSite=Lax"}catch(e){}})})(ls[i])}})();</script>
 <script id="mnacc">(function(){var b=document.querySelector(".mn-lbl[aria-controls='mn-svc']"),p=document.getElementById("mn-svc");if(!b||!p)return;b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");if(open){p.setAttribute("hidden","")}else{p.removeAttribute("hidden")}})})();</script>
 </body></html>
