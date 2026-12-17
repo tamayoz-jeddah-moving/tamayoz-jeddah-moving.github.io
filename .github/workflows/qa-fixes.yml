@@ -1,0 +1,27 @@
+name: Fix unconstrained article images
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  fix:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fix and remove this workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo 'aW1wb3J0IHJlLCBwYXRobGliCk5FVyA9IFsKICdtYS15YWhkdWQtc2llci1uYXFsLWFsZmFzaC1qZWRkYWguaHRtbCcsCiAnZW4vbWEteWFoZHVkLXNpZXItbmFxbC1hbGZhc2gtamVkZGFoLmh0bWwnLAogJ2FraHRhYS10dXRsaWYtYWxhdGhhdGgtYXRobmEtYWwtbmFxbC5odG1sJywKICdlbi9ha2h0YWEtdHV0bGlmLWFsYXRoYXRoLWF0aG5hLWFsLW5hcWwuaHRtbCcsCiAndGFnaGxlZWYtYWxtdXRiYWtoLXFhYmwtYWwtbmFxbC5odG1sJywKICdlbi90YWdobGVlZi1hbG11dGJha2gtcWFibC1hbC1uYXFsLmh0bWwnLApdClJVTEUgPSAnaW1ne21heC13aWR0aDoxMDAlO2hlaWdodDphdXRvO2Rpc3BsYXk6YmxvY2t9Jwpmb3IgcCBpbiBORVc6CiAgICBmID0gcGF0aGxpYi5QYXRoKHApCiAgICBzID0gZi5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKICAgIGlmIFJVTEUgaW4gczoKICAgICAgICBwcmludCgnc2tpcCcsIHApOyBjb250aW51ZQogICAgYW5jaG9yID0gJyp7Ym94LXNpemluZzpib3JkZXItYm94fScKICAgIGFzc2VydCBhbmNob3IgaW4gcywgcAogICAgcyA9IHMucmVwbGFjZShhbmNob3IsIGFuY2hvciArIFJVTEUsIDEpCiAgICBmLndyaXRlX3RleHQocywgZW5jb2Rpbmc9J3V0Zi04JykKICAgIHByaW50KCdwYXRjaGVkJywgcCkKCmMgPSBwYXRobGliLlBhdGgoJ3N1a29vbi5jc3MnKQp0ID0gYy5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0Zi04JykKaWYgUlVMRSBub3QgaW4gdDoKICAgIHQgPSB0LnJlcGxhY2UoJy8qID09PT09IFNha2FuLXN0eWxlIHNraW4gZm9yIHRoZSBtb3Zpbmcgc2l0ZSAoMjAyNi0xMi0xNSkgPT09PT0gKi8nLAogICAgICAgICAgICAgICAgICAnLyogPT09PT0gU2FrYW4tc3R5bGUgc2tpbiBmb3IgdGhlIG1vdmluZyBzaXRlICgyMDI2LTEyLTE1KSA9PT09PSAqL1xuaW1ne21heC13aWR0aDoxMDAlO2hlaWdodDphdXRvfScsIDEpCiAgICBjLndyaXRlX3RleHQodCwgZW5jb2Rpbmc9J3V0Zi04JykKICAgIHByaW50KCdwYXRjaGVkIHN1a29vbi5jc3MnKQplbHNlOgogICAgcHJpbnQoJ2NzcyBhbHJlYWR5IG9rJykK' | base64 -d > /tmp/patch.py
+          python3 /tmp/patch.py
+          git rm -f .github/workflows/qa-fixes.yml
+          git config user.name "qa-pass"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to change" && exit 0
+          git commit -m "New articles: constrain images so they fit the phone viewport"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
