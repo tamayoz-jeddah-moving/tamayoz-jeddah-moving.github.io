@@ -1,4 +1,4 @@
-name: Structured data: full LocalBusiness entity with sameAs
+name: "Structured data - full LocalBusiness entity with sameAs"
 on:
   push:
     paths:
