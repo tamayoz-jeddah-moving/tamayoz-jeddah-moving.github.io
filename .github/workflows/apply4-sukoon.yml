@@ -1,0 +1,43 @@
+name: Article hero photos
+on: push
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          git config user.name "content-pass"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY'
+          import os, subprocess
+          def sh(*a):
+              print("+", " ".join(a)); subprocess.run(a, check=True)
+          sh("git","pull","--rebase","--autostash","origin","main")
+          PAGES = [('ma-yahdud-sier-naql-alfash-jeddah.html', '4-naql-athath-1.jpg'), ('taghleef-almutbakh-qabl-al-naql.html', '5-img-armchairs-1.jpg'), ('akhtaa-tutlif-alathath-athna-al-naql.html', '7-img-sofas-blue.jpg'), ('naql-athath-jeddah-riyadh.html', '6-img-pallet.jpg'), ('en/ma-yahdud-sier-naql-alfash-jeddah.html', '../4-naql-athath-1.jpg'), ('en/taghleef-almutbakh-qabl-al-naql.html', '../5-img-armchairs-1.jpg'), ('en/akhtaa-tutlif-alathath-athna-al-naql.html', '../7-img-sofas-blue.jpg'), ('en/naql-athath-jeddah-riyadh.html', '../6-img-pallet.jpg')]
+          GRAD = "linear-gradient(180deg,rgba(4,26,20,.88) 0%,rgba(7,40,27,.72) 60%,rgba(7,40,27,.62) 100%)"
+          n = 0
+          for page, photo in PAGES:
+              s = open(page, encoding="utf-8").read()
+              if "hero-bg:" in s:
+                  print("skip", page); continue
+              rule = ('<style>/* hero-bg: page photo */ .hero.hero-photo{background:' + GRAD +
+                      ',url(' + photo + ') center/cover no-repeat}</style>')
+              assert "</head>" in s, page
+              s = s.replace("</head>", rule + "\n</head>", 1)
+              open(page, "w", encoding="utf-8").write(s); n += 1; print("hero set", page, photo)
+          print("pages", n)
+          for f in ("deploy4.py", ".github/workflows/apply4-sukoon.yml"):
+              if os.path.exists(f): os.remove(f)
+          sh("git","add","-A")
+          subprocess.run(["git","commit","-m","Article heroes: real photo background per page"])
+          try:
+              sh("git","push")
+          except subprocess.CalledProcessError:
+              sh("git","pull","--rebase","--autostash","origin","main"); sh("git","push")
+          PY
