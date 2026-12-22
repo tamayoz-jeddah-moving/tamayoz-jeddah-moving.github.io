@@ -90,3 +90,5 @@ footer .wrap{padding-inline:26px}
 .hero.hero-photo .hero-list{margin-inline:auto;max-width:32em;text-align:start}
 main>p,main>ul,main>ol,main>h2,main>h3,main>figure,main>.box,main>.nap{max-width:38em;margin-inline:auto}
 }
+/* Keep article hero headlines inset from the viewport on narrow and wide screens. */
+.hero.hero-photo:not(.hero-full){padding-inline:clamp(26px,4vw,64px)}
