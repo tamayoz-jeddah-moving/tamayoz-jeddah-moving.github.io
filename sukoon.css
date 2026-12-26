@@ -92,3 +92,31 @@ main>p,main>ul,main>ol,main>h2,main>h3,main>figure,main>.box,main>.nap{max-width
 }
 /* Keep article hero headlines inset from the viewport on narrow and wide screens. */
 .hero.hero-photo:not(.hero-full){padding-inline:clamp(26px,4vw,64px)}
+
+/* ---- site footer: Sakan-style layout in Sukoon colours ---- */
+footer.sfoot{background:linear-gradient(150deg,#0a2a1d,#07281b);color:#d7e5dc;padding:0;text-align:start;font-size:.95rem;line-height:1.8}
+footer.sfoot>.wrap{padding:clamp(34px,6vw,60px) clamp(20px,4vw,36px) 96px;max-width:1140px;margin:0 auto}
+footer.sfoot a{color:#d7e5dc;text-decoration:none}
+footer.sfoot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer.sfoot svg{width:20px;height:20px;flex:none;vertical-align:middle}
+.sfoot-brand{text-align:center;max-width:600px;margin:0 auto 28px}
+.sfoot-brand img{display:block;margin:0 auto 10px;width:52px;height:52px;object-fit:contain;background:#fff;border-radius:13px;padding:4px;box-sizing:border-box}
+.sfoot-brand strong{display:block;color:#fff;font-size:1.2rem;line-height:1.6}
+.sfoot-brand p{margin:8px auto 0;color:#b9cfc3;line-height:1.8;max-width:34em}
+footer.sfoot .fsoc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 12px;margin:17px 0 0;padding:0;list-style:none}
+footer.sfoot .fsoc li{margin:0;padding:0}
+footer.sfoot .fsoc a{display:flex;max-width:84px;min-width:63px;flex-direction:column;align-items:center;gap:6px;font-size:.73rem;line-height:1.45;font-weight:700;color:#d7e5dc}
+footer.sfoot .fsoc .ic{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:var(--sc,#0b5d3b);color:#fff}
+footer.sfoot .sfoot-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;border-block:1px solid rgba(255,255,255,.15);padding:24px 0}
+footer.sfoot .sfoot-cols h2,footer.sfoot .sfoot-contact h2{font-size:1.05rem;color:#fff;margin:0 0 12px;padding:0;border:0}
+footer.sfoot .sfoot-cols h2::after,footer.sfoot .sfoot-contact h2::after{display:none}
+footer.sfoot .sfoot-cols ul{list-style:none;margin:0;padding:0;display:block}
+footer.sfoot .sfoot-cols li{margin:0 0 8px;font-weight:600;font-size:.9rem}
+footer.sfoot .sfoot-contact{margin:24px 0 0}
+footer.sfoot .sfoot-contact address{font-style:normal;display:grid;gap:11px;color:#c9dfd2}
+footer.sfoot .sfoot-contact address span{display:flex;gap:9px;align-items:center}
+footer.sfoot .sfoot-contact svg{color:#8fd6b3}
+footer.sfoot .sfoot-fine{margin:20px 0 0;color:#a9c2b5;font-size:.84rem}
+footer.sfoot .sfoot-x{margin:6px 0 0;font-size:.76rem;color:#8ba295}
+@media(min-width:700px){footer.sfoot .sfoot-contact address{display:flex;flex-wrap:wrap;column-gap:30px}}
+@media(max-width:520px){footer.sfoot .sfoot-cols{grid-template-columns:1fr}}
