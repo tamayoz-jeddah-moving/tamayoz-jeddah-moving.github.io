@@ -138,3 +138,15 @@ footer.sfoot .sfoot-x{margin:6px 0 0;font-size:.76rem;color:#8ba295}
 .mbar .mwa{background:#e9f8ef;color:#0b6b3f}
 body{padding-bottom:74px}
 @media(min-width:980px){.nav{display:flex}.mbar{display:none}body{padding-bottom:0}.hd2 .srch-btn{margin-inline-start:0}}
+
+/* خدماتنا dropdown (desktop) + district group in the menu */
+.nav-dd{position:relative;display:flex;align-items:center}
+.nav-dd>a{display:inline-flex;align-items:center;gap:4px}
+.nav-dd-panel{position:absolute;top:100%;inset-inline-start:0;min-width:250px;max-width:min(320px,calc(100vw - 28px));padding:8px;background:#fff;border:1px solid #e3e9e4;border-radius:14px;box-shadow:0 18px 44px rgba(10,40,28,.16);display:none;z-index:95}
+.nav-dd:hover .nav-dd-panel,.nav-dd:focus-within .nav-dd-panel{display:block}
+.nav .nav-dd-panel a{display:block;padding:9px 12px;border-radius:9px;font-size:.9rem;font-weight:600;color:#22352b;text-decoration:none;white-space:nowrap}
+.nav .nav-dd-panel a:hover{background:#f5f8f5;color:#0b5d3b}
+.nav-dd-grp{border-top:1px solid #eef2ef;margin-top:6px;padding-top:6px}
+.nav-dd-t{display:block;padding:6px 12px 4px;font-size:.74rem;font-weight:800;color:#5c7a6c}
+.mn-grp{border-top:1px solid #eef2ef}
+.mn-grp-t{display:block;padding:11px 18px 5px;padding-inline-start:34px;font-size:.8rem;font-weight:800;color:#5c7a6c}
