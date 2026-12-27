@@ -17,8 +17,8 @@
   });
   var isEn = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
   var T = isEn
-    ? { ph: 'Search this site…', none: 'No pages found for', open: 'Search the site', close: 'Close search' }
-    : { ph: 'ابحث في الموقع…', none: 'لا توجد صفحة تطابق', open: 'ابحث في الموقع', close: 'إغلاق البحث' };
+    ? { ph: 'Search this site…', none: 'No pages found for', open: 'Search the site', close: 'Close search', hint: 'Type a word to search, e.g. moving, packing, storage' }
+    : { ph: 'ابحث في الموقع…', none: 'لا توجد صفحة تطابق', open: 'ابحث في الموقع', close: 'إغلاق البحث', hint: 'اكتب كلمة للبحث، مثل: نقل عفش، تغليف، تخزين' };
 
   var scrim, box, input, res, btns = [], built = false;
 
@@ -122,7 +122,7 @@
     if (!out.length) {
       var p = document.createElement('div');
       p.className = 'sr-empty';
-      p.textContent = toks.length ? T.none + ' «' + input.value.trim() + '»' : T.ph;
+      p.textContent = toks.length ? T.none + ' «' + input.value.trim() + '»' : T.hint;
       res.appendChild(p);
       return;
     }
