@@ -120,3 +120,8 @@ footer.sfoot .sfoot-fine{margin:20px 0 0;color:#a9c2b5;font-size:.84rem}
 footer.sfoot .sfoot-x{margin:6px 0 0;font-size:.76rem;color:#8ba295}
 @media(min-width:700px){footer.sfoot .sfoot-contact address{display:flex;flex-wrap:wrap;column-gap:30px}}
 @media(max-width:520px){footer.sfoot .sfoot-cols{grid-template-columns:1fr}}
+
+@media (max-width:480px){
+  footer.sfoot .fsoc{flex-wrap:nowrap;gap:10px 4px}
+  footer.sfoot .fsoc a{flex:1 1 0;min-width:0;max-width:none}
+}
