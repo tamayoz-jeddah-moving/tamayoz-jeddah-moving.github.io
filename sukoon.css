@@ -1,3 +1,4 @@
+/* INLINED into every page on 2026-12-28 (render-blocking fix). Edit this file and the inline copies together. */
 /* ===== Sakan-style skin for the moving site (2026-12-15) ===== */
 img{max-width:100%;height:auto}
 a{color:var(--g);text-decoration-color:rgba(11,93,59,.35);text-underline-offset:2px}
@@ -13,7 +14,7 @@ padding:46px 0 50px;overflow:hidden}
 .hero.hero-photo .eyebrow{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#eaf6ef}
 .hero.hero-photo .eyebrow i{background:#7fe0c0}
 .hero.hero-photo h1 .hl{color:#f7d777;background:none;padding:0}
-.hero.hero-photo .btn.call,.hero.hero-photo .btn-call{background:#e4663c;color:#fff;box-shadow:0 14px 30px -16px rgba(228,102,60,.9)}
+.hero.hero-photo .btn.call,.hero.hero-photo .btn-call{background:#cc481c;color:#fff;box-shadow:0 14px 30px -16px rgba(204,72,28,.9)}
 .hero.hero-photo .btn.wa,.hero.hero-photo .btn-wa{background:#1fbf63;color:#04240f;border-color:transparent;box-shadow:0 14px 30px -18px rgba(31,191,99,.9)}
 .hero.hero-full{min-height:calc(100svh - 64px);display:flex;align-items:center}
 .hero.hero-full>.wrap{width:100%}
