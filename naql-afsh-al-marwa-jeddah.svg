@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="عمارة سكنية قديمة بسلالم خارجية ومحل في الدور الأرضي وعربة نقل صغيرة أمامها">
+<rect width="1200" height="675" fill="#eef4f0"/>
+<rect x="0" y="480" width="1200" height="195" fill="#0a2a1d"/>
+<circle cx="180" cy="140" r="55" fill="#f5b800" opacity="0.85"/>
+<rect x="250" y="180" width="330" height="300" rx="6" fill="#0b5d3b"/>
+<rect x="250" y="400" width="330" height="80" fill="#0a2a1d" opacity="0.55"/>
+<rect x="620" y="260" width="230" height="220" rx="6" fill="#0b5d3b" opacity="0.8"/>
+<g fill="#eef4f0">
+<rect x="290" y="215" width="46" height="54" rx="3"/><rect x="365" y="215" width="46" height="54" rx="3"/><rect x="440" y="215" width="46" height="54" rx="3"/>
+<rect x="290" y="295" width="46" height="54" rx="3"/><rect x="365" y="295" width="46" height="54" rx="3"/><rect x="440" y="295" width="46" height="54" rx="3"/>
+<rect x="655" y="295" width="44" height="52" rx="3"/><rect x="725" y="295" width="44" height="52" rx="3"/><rect x="795" y="295" width="44" height="52" rx="3"/>
+<rect x="655" y="375" width="44" height="52" rx="3"/><rect x="725" y="375" width="44" height="52" rx="3"/>
+</g>
+<g fill="#f5b800" opacity="0.95">
+<rect x="270" y="412" width="290" height="52" rx="6"/>
+<rect x="290" y="428" width="60" height="22" rx="4" fill="#0a2a1d" opacity="0.6"/>
+<rect x="380" y="428" width="60" height="22" rx="4" fill="#0a2a1d" opacity="0.6"/>
+</g>
+<g stroke="#0a2a1d" stroke-width="10" fill="none" stroke-linecap="round">
+<path d="M600 470 v-150 h-20"/><path d="M600 380 h-60"/><path d="M600 320 h-60"/>
+</g>
+<g>
+<rect x="880" y="500" width="230" height="120" rx="10" fill="#f5b800"/>
+<rect x="1110" y="530" width="70" height="90" rx="8" fill="#f5b800"/>
+<circle cx="930" cy="625" r="22" fill="#0a2a1d"/><circle cx="1040" cy="625" r="22" fill="#0a2a1d"/>
+<rect x="900" y="522" width="80" height="66" rx="6" fill="#eef4f0" opacity="0.9"/>
+<rect x="995" y="522" width="90" height="66" rx="6" fill="#eef4f0" opacity="0.7"/>
+</g>
+<g fill="#0b5d3b" opacity="0.9">
+<path d="M120 480 c0 -40 30 -70 30 -70 s30 30 30 70 z"/>
+<path d="M60 480 c0 -28 22 -50 22 -50 s22 22 22 50 z"/>
+</g>
+</svg>
