@@ -1,12 +1,37 @@
 {
   "_comment": "Single source of truth for the Arabic districts menu. Edit this list, then run build-districts.py from the repo root and commit the pages it reports. Both the desktop panel (ddg2) and the mobile panel (mng2) are rebuilt from this list on every Arabic page.",
   "districts": [
-    { "href": "naql-afsh-al-hamra-jeddah.html", "label": "حي الحمراء" },
-    { "href": "naql-afsh-al-naeem-jeddah.html", "label": "حي النعيم" },
-    { "href": "naql-afsh-al-rehab-jeddah.html", "label": "حي الرحاب" },
-    { "href": "naql-afsh-al-safa-jeddah.html", "label": "حي الصفا" },
-    { "href": "naql-afsh-al-marwa-jeddah.html", "label": "حي المروة" },
-    { "href": "naql-afsh-abhur-al-shamaliya-jeddah.html", "label": "أبحر الشمالية" },
-    { "href": "naql-afsh-abhur-al-janoubiya-jeddah.html", "label": "أبحر الجنوبية" }
+    {
+      "href": "naql-afsh-al-hamra-jeddah.html",
+      "label": "حي الحمراء"
+    },
+    {
+      "href": "naql-afsh-al-naeem-jeddah.html",
+      "label": "حي النعيم"
+    },
+    {
+      "href": "naql-afsh-al-rehab-jeddah.html",
+      "label": "حي الرحاب"
+    },
+    {
+      "href": "naql-afsh-al-safa-jeddah.html",
+      "label": "حي الصفا"
+    },
+    {
+      "href": "naql-afsh-al-marwa-jeddah.html",
+      "label": "حي المروة"
+    },
+    {
+      "href": "naql-afsh-abhur-al-shamaliya-jeddah.html",
+      "label": "أبحر الشمالية"
+    },
+    {
+      "href": "naql-afsh-abhur-al-janoubiya-jeddah.html",
+      "label": "أبحر الجنوبية"
+    },
+    {
+      "href": "naql-afsh-al-salamah-jeddah.html",
+      "label": "حي السلامة"
+    }
   ]
 }
