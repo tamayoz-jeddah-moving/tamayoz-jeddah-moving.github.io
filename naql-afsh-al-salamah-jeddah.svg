@@ -69,15 +69,14 @@
 <circle cx="690" cy="600" r="26" fill="#0a2a1d"/><circle cx="690" cy="600" r="11" fill="#eef4f0"/>
 <rect x="250" y="500" width="330" height="6" fill="#0b5d3b" opacity=".5"/>
 </g>
-<!-- ramp and boxes on the pavement -->
+<!-- wrapped pieces waiting on the pavement -->
 <g>
-<path d="M880 590l70-70 34 24-70 70z" fill="#f5b800"/>
-<rect x="960" y="520" width="62" height="52" rx="4" fill="#eef4f0"/>
-<rect x="960" y="520" width="62" height="12" fill="#0b5d3b"/>
-<rect x="1036" y="536" width="52" height="36" rx="4" fill="#eef4f0"/>
-<rect x="1036" y="536" width="52" height="10" fill="#f5b800"/>
-<rect x="900" y="470" width="86" height="46" rx="10" fill="#0b5d3b"/>
-<rect x="906" y="476" width="74" height="12" rx="6" fill="#eef4f0" opacity=".8"/>
+<rect x="856" y="404" width="86" height="66" rx="6" fill="#eef4f0"/>
+<rect x="856" y="404" width="86" height="14" rx="6" fill="#0b5d3b"/>
+<rect x="864" y="424" width="70" height="6" rx="3" fill="#0b5d3b" opacity=".55"/>
+<rect x="956" y="424" width="64" height="46" rx="6" fill="#eef4f0"/>
+<rect x="956" y="424" width="64" height="12" rx="6" fill="#f5b800"/>
+<rect x="963" y="446" width="50" height="5" rx="2.5" fill="#0b5d3b" opacity=".5"/>
 </g>
 <!-- street sign -->
 <g>
