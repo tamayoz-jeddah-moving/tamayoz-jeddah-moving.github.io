@@ -69,12 +69,4 @@
 <circle cx="530" cy="598" r="24" fill="#0a2a1d"/><circle cx="530" cy="598" r="10" fill="#eef4f0"/>
 <rect x="120" y="496" width="300" height="6" fill="#0b5d3b" opacity=".45"/>
 </g>
-<!-- wrapped pieces by the gate -->
-<g>
-<rect x="880" y="384" width="62" height="56" rx="5" fill="#eef4f0"/>
-<rect x="880" y="384" width="62" height="12" rx="5" fill="#0b5d3b"/>
-<rect x="886" y="404" width="50" height="5" rx="2.5" fill="#0b5d3b" opacity=".5"/>
-<rect x="1030" y="398" width="54" height="42" rx="5" fill="#eef4f0"/>
-<rect x="1030" y="398" width="54" height="10" rx="5" fill="#f5b800"/>
-</g>
 </svg>
